@@ -1,6 +1,10 @@
 # Atlas Web
 
-Operational control plane for the Atlas paper-trading platform. The dashboard composes read models from market data, execution, portfolio, and strategy APIs without sharing their databases.
+[![CI](https://github.com/0xItami/atlas-web/actions/workflows/ci.yml/badge.svg)](https://github.com/0xItami/atlas-web/actions/workflows/ci.yml)
+
+The dashboard of [Atlas](https://github.com/0xItami/atlas), an event-driven paper-trading platform. It shows positions, gross exposure, realized P&L, recent orders, live prices, strategies, and the health of each service. It reads the four service APIs and never touches their databases.
+
+The dashboard is read-only. Orders and strategies are created through the service APIs.
 
 ```bash
 npm install
