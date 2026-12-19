@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { loadDashboard } from "@/lib/atlas";
+import { summarize } from "@/lib/portfolio";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +18,7 @@ function Empty({ children }: { children: React.ReactNode }) {
 
 export default async function Dashboard() {
   const { market, orders, positions, strategies } = await loadDashboard();
-  const exposure = positions.data.reduce(
-    (total, position) => total + Number(position.quantity) * Number(position.average_cost),
-    0,
-  );
-  const realizedPnl = positions.data.reduce((total, position) => total + Number(position.realized_pnl), 0);
+  const { open, grossExposure, realizedPnl } = summarize(positions.data);
 
   return (
     <main>
@@ -37,9 +34,9 @@ export default async function Dashboard() {
       </section>
 
       <section className="metrics" aria-label="Portfolio summary">
-        <article><span>Gross exposure</span><strong>{money.format(exposure)}</strong><small>at average cost</small></article>
+        <article><span>Gross exposure</span><strong>{money.format(grossExposure)}</strong><small>at average cost</small></article>
         <article><span>Realized P&amp;L</span><strong className={realizedPnl >= 0 ? "positive" : "negative"}>{money.format(realizedPnl)}</strong><small>after commissions</small></article>
-        <article><span>Open positions</span><strong>{positions.data.length}</strong><small>paper-default</small></article>
+        <article><span>Open positions</span><strong>{open.length}</strong><small>paper-default</small></article>
         <article><span>Strategies</span><strong>{strategies.data.filter((strategy) => strategy.enabled).length}</strong><small>{strategies.data.length} configured</small></article>
       </section>
 
